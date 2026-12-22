@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Private data. This repository is public: never commit any of it.
+/data/*
+!/data/.gitkeep
+*.sqlite*
+*.db
+*.pdf
+.env*
