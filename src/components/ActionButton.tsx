@@ -9,10 +9,12 @@ interface Props {
   /** When set, the button asks for a second click before it runs. */
   confirm?: string;
   className?: string;
+  /** Says what the button does when its text is not enough on its own. */
+  label?: string;
   children: ReactNode;
 }
 
-export function ActionButton({ action, confirm, className = "btn", children }: Props) {
+export function ActionButton({ action, confirm, className = "btn", label, children }: Props) {
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState<string>();
   const [pending, startTransition] = useTransition();
@@ -39,7 +41,7 @@ export function ActionButton({ action, confirm, className = "btn", children }: P
   }
   return (
     <>
-      <button type="button" className={className} disabled={pending} onClick={() => (confirm ? setAsking(true) : run())}>
+      <button type="button" className={className} aria-label={label} disabled={pending} onClick={() => (confirm ? setAsking(true) : run())}>
         {children}
       </button>
       <ErrorMessage>{error}</ErrorMessage>

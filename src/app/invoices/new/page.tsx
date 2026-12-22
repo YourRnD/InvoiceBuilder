@@ -31,6 +31,7 @@ export default async function NewInvoicePage({ searchParams }: { searchParams: P
       <PageHeader title="New invoice" />
       <InvoiceEditor
         id={null}
+        sender={store.company()}
         clients={clients}
         bankAccounts={store.bankAccounts()}
         initial={{
