@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lato", system-ui, sans-serif;
+  --color-ink: #1f2a33;
+  --color-muted: #5b6770;
+  --color-line: #dee2e6;
+  --color-panel: #f3f5f7;
+  --color-accent: #17645b;
+  --color-accent-dark: #0f4a43;
+}
+
+@layer base {
+  body { @apply bg-panel text-ink font-sans antialiased; }
+  h1 { @apply text-2xl font-bold; }
+  h2 { @apply text-lg font-bold; }
+  button, a { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+  .card { @apply rounded-lg border border-line bg-white p-5; }
+  .field { @apply block w-full rounded-md border border-line bg-white px-3 py-2 text-sm; }
+  .label { @apply mb-1 block text-sm font-bold; }
+  .btn { @apply inline-flex items-center justify-center rounded-md border border-line bg-white px-3.5 py-2 text-sm font-bold whitespace-nowrap hover:bg-panel disabled:opacity-50; }
+  .btn-primary { @apply border-accent bg-accent text-white hover:bg-accent-dark; }
+  .btn-danger { @apply text-red-700 hover:bg-red-50; }
+  .link { @apply font-bold text-accent hover:underline; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply bg-line px-3 py-2.5 text-xs font-bold whitespace-nowrap text-muted; }
+  .table td { @apply border-t border-line px-3 py-3; }
+}
