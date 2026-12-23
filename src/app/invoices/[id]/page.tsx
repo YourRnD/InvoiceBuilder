@@ -36,7 +36,7 @@ export default async function InvoicePage(props: Props) {
     <>
       <PageHeader title={<>Invoice {formatNumber(invoice.number)} <StatusBadge status={invoice.displayStatus} /></>}>
         {invoice.status === "draft" && <Link className="btn" href={`/invoices/${id}/edit`}>Edit</Link>}
-        <ActionButton action={cloneInvoice.bind(null, id)}>Clone</ActionButton>
+        <ActionButton action={cloneInvoice.bind(null, id)}>Clone invoice</ActionButton>
         <a className="btn" href={`/invoices/${id}/pdf`}>Download PDF</a>
       </PageHeader>
 

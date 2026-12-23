@@ -29,4 +29,17 @@
   .table { @apply w-full text-left text-sm; }
   .table th { @apply bg-line px-3 py-2.5 text-xs font-bold whitespace-nowrap text-muted; }
   .table td { @apply border-t border-line px-3 py-3; }
+
+  /* The invoice form: an A4 sheet at 96 dpi with the fields placed as in the PDF. */
+  .paper { @apply mx-auto flex max-w-[794px] flex-col border border-line bg-white p-5 text-[14px] shadow-md md:min-h-[1123px] md:p-[37px]; }
+  .paper-field { @apply block w-full min-w-0 rounded-sm border border-transparent bg-accent/7 px-1 py-0.5 hover:border-accent/40 focus:border-accent focus:bg-white focus:outline-none; }
+  /* Lines the text of a field up with the printed text around it. */
+  .paper-flush { @apply -ml-[5px] w-[calc(100%+5px)]; }
+  .paper-row { @apply grid grid-cols-3 gap-y-2 max-md:gap-x-3 md:grid-cols-[388px_75px_109px_44px_1fr]; }
+  .paper-row > input { @apply md:ml-auto md:w-16; }
+  .paper-tools { @apply col-span-full flex gap-1 min-[1100px]:absolute min-[1100px]:left-[calc(100%+45px)]; }
+  .paper-tools button { @apply size-7 rounded border border-line bg-white text-xs font-bold hover:bg-panel disabled:opacity-40; }
+  .growing { @apply grid; }
+  .growing > * { @apply col-start-1 row-start-1 resize-none overflow-hidden wrap-anywhere whitespace-pre-wrap; }
+  .growing > div { @apply invisible; }
 }

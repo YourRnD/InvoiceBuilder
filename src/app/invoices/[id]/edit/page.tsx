@@ -19,6 +19,7 @@ export default async function EditInvoicePage({ params }: { params: Promise<{ id
       <PageHeader title={<>Edit invoice {formatNumber(number)} <StatusBadge status="draft" /></>} />
       <InvoiceEditor
         id={invoice.id}
+        sender={store.company()}
         clients={store.clients().filter((client) => !client.archived || client.id === clientId)}
         bankAccounts={store.bankAccounts()}
         initial={{ clientId, number, currency, issueDate, dueDate, terms, additionalInfo, bankAccountIds, lines }}

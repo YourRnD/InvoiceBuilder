@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
+import { ActionButton } from "@/components/ActionButton";
 import { Field, PageHeader, StatusBadge, TextField } from "@/components/ui";
+import { cloneInvoice } from "@/lib/actions";
 import { getStore } from "@/lib/db";
 import { CURRENCIES, formatAmount, formatMoney, formatNumber } from "@/lib/money";
 import { parseFilter, type SearchParams } from "@/lib/params";
@@ -102,7 +104,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
               <th>Due</th>
               <th className="text-right" aria-sort={ariaSort("amount")}><SortHeader by="amount">Total</SortHeader></th>
               <th>Status</th>
-              <th><span className="sr-only">PDF</span></th>
+              <th><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -118,7 +120,10 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
                 <td className="whitespace-nowrap">{invoice.dueDate}</td>
                 <td className="text-right whitespace-nowrap tabular-nums">{formatMoney(invoice.totalCents, invoice.currency)}</td>
                 <td><StatusBadge status={invoice.displayStatus} /></td>
-                <td className="text-right">
+                <td className="space-x-4 text-right whitespace-nowrap">
+                  <ActionButton className="link" label={`Clone invoice ${formatNumber(invoice.number)}`} action={cloneInvoice.bind(null, invoice.id)}>
+                    Clone
+                  </ActionButton>
                   <a className="link" href={`/invoices/${invoice.id}/pdf`} aria-label={`Download PDF of invoice ${formatNumber(invoice.number)}`}>
                     PDF
                   </a>

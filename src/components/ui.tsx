@@ -45,6 +45,14 @@ export const TextArea = ({ label, hint, className, ...props }: { label: string; 
   </Field>
 );
 
+/** A text area that is always as tall as its text. */
+export const GrowingTextArea = ({ className, ...props }: ComponentProps<"textarea">) => (
+  <div className="growing">
+    <textarea className={className} rows={1} {...props} />
+    <div aria-hidden className={className}>{props.value || props.placeholder}{" "}</div>
+  </div>
+);
+
 export function ErrorMessage({ children }: { children?: string }) {
   if (!children) return null;
   return (
